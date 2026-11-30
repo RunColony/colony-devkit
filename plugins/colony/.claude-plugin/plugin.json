@@ -1,0 +1,10 @@
+{
+  "name": "colony",
+  "description": "Skills that surface and guide Colony's MCP tools from your own agent environment.",
+  "author": {
+    "name": "RunColony"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/RunColony/colony-devkit",
+  "repository": "https://github.com/RunColony/colony-devkit"
+}

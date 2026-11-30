@@ -1,0 +1,133 @@
+{
+  "_comment": "Snapshot built 2026-11-27 from the colony_act contract in issue #18; not yet confirmed against the live server. Refresh: connect to the hosted server, list its tools, copy the tool names and the colony_act action names with each action's required fields (request_id is optional for retry, enqueue and invoke with intent approve on an epic), then update this file. Required fields exclude repo, issue_number and actor.",
+  "tools": [
+    "colony_work",
+    "colony_act",
+    "colony_review",
+    "colony_queue",
+    "colony_report",
+    "colony_repos",
+    "colony_standards",
+    "colony_create_draft",
+    "colony_tracks",
+    "colony_strategy",
+    "colony_estimate",
+    "colony_file_issue",
+    "colony_import_plan"
+  ],
+  "actions": {
+    "pause": {
+      "required": []
+    },
+    "resume": {
+      "required": []
+    },
+    "cancel": {
+      "required": []
+    },
+    "retry": {
+      "required": []
+    },
+    "reimplement": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "adopt": {
+      "required": [
+        "request_id",
+        "text"
+      ]
+    },
+    "followup": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "reanalyze": {
+      "required": []
+    },
+    "reopen": {
+      "required": []
+    },
+    "release": {
+      "required": [
+        "child_number"
+      ]
+    },
+    "invoke": {
+      "required": [
+        "intent"
+      ]
+    },
+    "answer": {
+      "required": [
+        "request_id",
+        "text"
+      ]
+    },
+    "pick": {
+      "required": [
+        "request_id",
+        "choice"
+      ]
+    },
+    "constrain": {
+      "required": [
+        "request_id",
+        "text"
+      ]
+    },
+    "constraints": {
+      "required": []
+    },
+    "unconstrain": {
+      "required": [
+        "request_id",
+        "constraint_id"
+      ]
+    },
+    "feedback": {
+      "required": [
+        "request_id",
+        "text"
+      ]
+    },
+    "review": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "priority": {
+      "required": [
+        "request_id",
+        "level"
+      ]
+    },
+    "skip-planning": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "decompose": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "state": {
+      "required": [
+        "request_id",
+        "target_state",
+        "reason"
+      ]
+    },
+    "unblock": {
+      "required": [
+        "request_id"
+      ]
+    },
+    "enqueue": {
+      "required": []
+    }
+  }
+}

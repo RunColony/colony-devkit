@@ -1,0 +1,13 @@
+{
+  "name": "runcolony",
+  "owner": {
+    "name": "RunColony"
+  },
+  "plugins": [
+    {
+      "name": "colony",
+      "source": "./plugins/colony",
+      "description": "Skills that surface and guide Colony's MCP tools from your own agent environment."
+    }
+  ]
+}
