@@ -28,8 +28,9 @@ The `dco` check fails a pull request with any commit that is not signed off. To 
 
 ## How changes are merged
 
-- A maintainer reviews every pull request, and the `check` job must pass. CI on a pull request from an outside contributor starts once a maintainer approves the run.
-- Pull requests are squash-merged, and the pull request title becomes the commit message. The plugin has no version number: anyone who updates gets the latest commit on `main`, so every merged pull request is a release. Keep one change per pull request, and write the title for someone reading the history.
+- A maintainer reviews every pull request, and the `check` and `dco` jobs must pass. CI on a pull request from an outside contributor starts once a maintainer approves the run.
+- Pull requests are squash-merged, and the pull request title becomes the commit message. Keep one change per pull request, and write the title for someone reading the history.
+- A pull request that changes the plugin (anything under `plugins/colony/`) is a release. Raise `version` in `plugins/colony/.claude-plugin/plugin.json` and add a section for it at the top of [CHANGELOG.md](CHANGELOG.md); the `check` job enforces this. [.colony/conventions.md](.colony/conventions.md) says which part of the version to raise.
 
 ## Writing skills
 

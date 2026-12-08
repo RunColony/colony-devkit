@@ -1,0 +1,15 @@
+# Changelog
+
+Changes to the `colony` plugin, newest first. Versions follow [semantic versioning](https://semver.org); while the version is below 1.0.0, a change that breaks how a skill is invoked raises the minor version. Each release is tagged `colony--v<version>`.
+
+## [0.1.0]
+
+First public release.
+
+### Added
+
+- `/colony:connect` connects Claude Code to Colony, hosted or self-hosted, shows live pipeline status and troubleshoots a signed-out or failed connection.
+- `/colony:brainstorm` shapes a piece of work, estimates it and files it as a Colony issue after approval.
+- `/colony:plan` publishes multi-issue work as dependency-linked Colony issues, with a dry run before publishing.
+- `/colony:mayor` brings the Colony Mayor to your editor: pipeline status, what needs you, diagnosis, repository reports and approved actions, in watch, assist or autonomous mode.
+- The `runcolony` marketplace.

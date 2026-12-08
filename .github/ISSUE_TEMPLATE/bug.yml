@@ -1,0 +1,55 @@
+name: Bug report
+description: A skill or the plugin did something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Leave out organization names, repository names, tokens and anything from your Colony
+        workspace you would not post publicly. For a security problem, do not use this form: see
+        SECURITY.md.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - /colony:connect
+        - /colony:brainstorm
+        - /colony:plan
+        - /colony:mayor
+        - Installing or updating the plugin
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: Shown by `claude plugin list`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: Shown by `claude --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Colony server
+      options:
+        - Hosted Colony
+        - Self-hosted Colony
+        - Not connected
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true

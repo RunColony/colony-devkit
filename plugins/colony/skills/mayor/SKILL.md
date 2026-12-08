@@ -1,6 +1,7 @@
 ---
 name: mayor
 description: The Colony Mayor in your editor. Use for Colony pipeline status or an overview, "what needs me" (the attention report), diagnosing a work item, acting on an issue after approval, a repository report such as `owner/repo 30d`, an issue diagnosis such as `owner/repo#42`, monitoring on a loop, and "run the Mayor in fully autonomous mode" or "manage the backlog, keep the pipeline busy and merge safe work". Modes are watch (read-only), assist (default) and autonomous.
+argument-hint: "[watch|assist|autonomous] [attention | owner/repo[#N] [window]]"
 ---
 
 # Colony Mayor

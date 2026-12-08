@@ -1,6 +1,7 @@
 ---
 name: brainstorm
 description: Brainstorm, shape, scope, estimate and file a single piece of work (an idea, a bug or a half-formed request) as a Colony issue, after explicit approval. Takes an optional repository argument.
+argument-hint: "[repo]"
 ---
 
 # Brainstorm a piece of work with Colony

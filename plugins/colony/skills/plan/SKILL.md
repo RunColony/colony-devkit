@@ -1,6 +1,7 @@
 ---
 name: plan
 description: Publish a multi-issue plan to Colony as dependency-linked issues, or break multi-issue work into linked issues first. Use when importing or publishing a plan, or splitting work into Colony issues with dependencies. Always dry-runs and asks before publishing. Takes an optional repository argument.
+argument-hint: "[repo]"
 ---
 
 # Plan work as linked Colony issues
