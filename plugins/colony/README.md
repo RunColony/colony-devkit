@@ -2,6 +2,22 @@
 
 The `colony` plugin brings Colony into your own agent environment. Its skills connect Claude Code to Colony, shape and file work as Colony issues, publish multi-issue plans, and run the Colony Mayor from your editor. The skills guide Colony's MCP tools; the plugin itself ships no MCP server.
 
+## Install
+
+In a Claude Code session (Claude Code 2.1.275 or later):
+
+```
+/plugin install colony --marketplace RunColony/colony-devkit
+```
+
+Or from your shell (Claude Code 2.1.292 or later):
+
+```sh
+claude plugin install colony --marketplace RunColony/colony-devkit
+```
+
+On earlier versions, add the marketplace first: `claude plugin marketplace add RunColony/colony-devkit`, then `claude plugin install colony@runcolony`. Then run `/colony:connect`.
+
 ## Skills
 
 | Skill | What it does |

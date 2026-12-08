@@ -2,6 +2,13 @@
 
 Changes to the `colony` plugin, newest first. Versions follow [semantic versioning](https://semver.org); while the version is below 1.0.0, a change that breaks how a skill is invoked raises the minor version. Each release is tagged `colony--v<version>`.
 
+## [0.1.2]
+
+### Changed
+
+- The plugin icon moved to `.claude-plugin/icon.png`, where Anthropic's plugin directory reads it.
+- The plugin README shows how to install the plugin.
+
 ## [0.1.1]
 
 First public release.
