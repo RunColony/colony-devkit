@@ -2,6 +2,12 @@
 
 Changes to the `colony` plugin, newest first. Versions follow [semantic versioning](https://semver.org); while the version is below 1.0.0, a change that breaks how a skill is invoked raises the minor version. Each release is tagged `colony--v<version>`.
 
+## [0.1.4]
+
+### Changed
+
+- The plugin README's data handling section lists the GitHub requests the Mayor makes through the `gh` CLI, and points to Colony's Security & trust page for how hosted Colony keeps data.
+
 ## [0.1.3]
 
 ### Fixed

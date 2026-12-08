@@ -43,10 +43,19 @@ The skills ask for your approval before every call that changes something in Col
 
 ## Data handling
 
-The plugin collects nothing and sends nothing on its own. When a skill calls a Colony tool, Claude Code sends that call to the Colony server you connected:
+The plugin collects nothing and sends nothing on its own. The skills send data to two kinds of destination.
 
-- **Hosted Colony:** `https://app.runcolony.com/mcp`. What the calls carry (status queries, issue drafts and plans you approve, notes on actions) is handled under the [Colony privacy policy](https://runcolony.com/privacy) and [terms](https://runcolony.com/terms).
+**The Colony server you connected.** When a skill calls a Colony tool, Claude Code sends that call to your server. Calls carry status queries, issue drafts and plans you approve, and notes on actions. The Mayor's actions also carry your code-host login, so the audit trail shows who delegated them.
+
+- **Hosted Colony** (`https://app.runcolony.com/mcp`): Colony keeps this data in your organization's audit trail and deletes it on request. [Security & trust](https://runcolony.com/security/) describes retention, regions and model-provider subprocessors. Your Colony Cloud agreement governs it; the [privacy page](https://runcolony.com/privacy) covers the public website.
 - **Self-hosted Colony:** your own server. Nothing goes to Colony Software.
+
+**GitHub, through the `gh` CLI**, only when `gh` is installed and signed in, and only from the Mayor:
+
+- `gh api user` reads your GitHub login, to record who delegated an action.
+- In `autonomous` mode, `gh pr view` reads a change's current head commit just before merging it, so a commit pushed after review is not merged.
+
+These requests use your own `gh` sign-in and fall under GitHub's terms. Without `gh`, the Mayor asks for your login once, and in `autonomous` mode it flags a change for you instead of merging it.
 
 Issues you file or plans you publish become Colony work in your organization and in your repositories. The conversation itself is handled by your Claude Code model provider, as with any Claude Code session.
 
