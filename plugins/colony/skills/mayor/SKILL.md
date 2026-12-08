@@ -40,6 +40,8 @@ The developer's own instructions (prompt, CLAUDE.md or equivalent) may set the m
 - `owner/repo` or a short name, optionally with a window (`7d`, `30d` or an ISO date; default 7 days): report (step 4). Resolve a short name with `colony_repos` when present, otherwise ask. Never assume an organization.
 - A window alone (`7d`, `30d` or an ISO date): a cross-repo report over that window (step 4, without `repo`).
 
+A repository name can exist in more than one tenant of an organization. When a call reports that the name is ambiguous, pass `tenant_id` on the tools that accept it, taking the id from `colony_repos` where that tool is present, and ask the developer which tenant when it is not clear. Never guess a tenant.
+
 ## 3. Overview
 
 All reads:
@@ -60,8 +62,9 @@ For `owner/repo [window]`. If a call fails, warn and continue with the others.
 1. `colony_work` `status` with `repo`; read the totals from `repos[0]`.
 2. `colony_work` `list` with `repo`, `since` (start of the window), `limit: 100`.
 3. `colony_work` `findings` with `repo`, `status: "open"`, `limit: 50`.
+4. `colony_flaky_checks` with `repo` and `days` (the window, at most 90), where present.
 
-Present tables: Pipeline status (workers, queue, active items by state, cost), Issues (# / title / state / cost / cycle time), Open findings (# / issue / category / severity / summary), then 1 to 3 sentences on what is active, blockers and cost trend. Without a repo (a bare window), run `colony_work` `status` without `repo` (read `summary`, as in step 3) and `list` with `since` and `limit: 100`; skip findings, which need a repo, and say so.
+Present tables: Pipeline status (workers, queue, active items by state, cost), Issues (# / title / state / cost / cycle time), Open findings (# / issue / category / severity / summary), Flaky checks (check / flakes / rate / quarantined) when that call returned any, then 1 to 3 sentences on what is active, blockers and cost trend. Without a repo (a bare window), run `colony_work` `status` without `repo` (read `summary`, as in step 3) and `list` with `since` and `limit: 100`; skip findings, which need a repo, and say so.
 
 ## 5. Issue
 

@@ -3,6 +3,9 @@
   "owner": {
     "name": "RunColony"
   },
+  "metadata": {
+    "description": "Developer tools for Colony: skills for connecting to Colony, filing and planning work, and running the Colony Mayor from your editor."
+  },
   "plugins": [
     {
       "name": "colony",

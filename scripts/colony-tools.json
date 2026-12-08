@@ -1,5 +1,5 @@
 {
-  "_comment": "Snapshot built 2026-11-27 from the colony_act contract in issue #18; not yet confirmed against the live server. Refresh: connect to the hosted server, list its tools, copy the tool names and the colony_act action names with each action's required fields (request_id is optional for retry, enqueue and invoke with intent approve on an epic), then update this file. Required fields exclude repo, issue_number and actor.",
+  "_comment": "Confirmed against the hosted server's tool list and the colony_act input schema on 2026-12-08. Refresh: connect to the hosted server, list its tools, copy the tool names and the colony_act action names with each action's required fields (request_id is optional for retry, enqueue and invoke with intent approve on an epic), then update this file. Required fields exclude repo, issue_number and actor.",
   "tools": [
     "colony_work",
     "colony_act",
@@ -13,7 +13,10 @@
     "colony_strategy",
     "colony_estimate",
     "colony_file_issue",
-    "colony_import_plan"
+    "colony_import_plan",
+    "colony_flaky_checks",
+    "colony_intelligence",
+    "colony_workflows"
   ],
   "actions": {
     "pause": {
