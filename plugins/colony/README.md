@@ -27,6 +27,17 @@ On earlier versions, add the marketplace first: `claude plugin marketplace add R
 | `/colony:plan [repo]` | Publishes multi-issue work as dependency-linked Colony issues, or splits work into linked issues first. Always dry-runs and asks before publishing. |
 | `/colony:mayor [mode] [target]` | The Colony Mayor in your editor: pipeline status, what needs you, diagnosis of a work item, repository reports, and actions on work items. Modes are `watch`, `assist` (the default) and `autonomous`. |
 
+## Examples
+
+Run `/colony:connect` first. Then, replacing `acme/webapp` with a repository Colony works on:
+
+1. **`/colony:mayor attention`** lists what is waiting on you: clarification questions, open decisions, blocked items, changes ready for your review, halted repositories and spend near the cap. It is read-only.
+2. **`/colony:brainstorm acme/webapp`**, then describe the work, for example "Sessions expire after five minutes instead of an hour". The skill asks clarifying questions, estimates the work and shows the exact issue it would file. Nothing is filed until you approve.
+3. **`/colony:plan acme/webapp`** with a plan in the conversation, or work you want split into issues. It shows a dry run of the issues and their dependencies and asks before publishing anything.
+4. **`/colony:mayor acme/webapp 30d`** reports on the repository over the last 30 days.
+
+You can also ask in plain words, such as "What needs me in Colony?", and Claude picks the skill.
+
 ## Requirements
 
 - Claude Code.
@@ -54,10 +65,21 @@ The plugin collects nothing and sends nothing on its own. The skills send data t
 
 - `gh api user` reads your GitHub login, to record who delegated an action.
 - In `autonomous` mode, `gh pr view` reads a change's current head commit just before merging it, so a commit pushed after review is not merged.
+- When the repository is not checked out locally, the Mayor reads its merge policy file, `.colony/mayor.md`, through `gh`. It takes only the `merges` setting from it.
 
-These requests use your own `gh` sign-in and fall under GitHub's terms. Without `gh`, the Mayor asks for your login once, and in `autonomous` mode it flags a change for you instead of merging it.
+These requests use your own `gh` sign-in and fall under GitHub's terms and its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Without `gh`, the Mayor asks for your login once, treats a merge policy it cannot read as `human-only`, and in `autonomous` mode flags a change for you instead of merging it.
 
 Issues you file or plans you publish become Colony work in your organization and in your repositories. The conversation itself is handled by your Claude Code model provider, as with any Claude Code session.
+
+## Troubleshooting
+
+- **No Colony tools, or "signed out":** run `/colony:connect`. It finds an existing connection or proposes one, and sends you to `/mcp` to sign in or reconnect.
+- **A new connection does not show up:** reconnect through `/mcp` or start a new session.
+- **Self-hosted server rejects every call:** set `COLONY_MCP_TOKEN` in your shell before starting Claude Code. When it is unset, Claude Code sends the placeholder text and the server rejects it.
+- **A skill says a tool is missing:** a self-hosted server exposes fewer tools than hosted Colony. `/colony:connect` lists which features each missing tool blocks.
+- **"Repository name is ambiguous":** the name exists in more than one tenant of your organization. The skill asks which one, taking tenant ids from `colony_repos` where it is available.
+- **The Mayor flags a change instead of merging it in `autonomous` mode:** the repository's `.colony/mayor.md` is missing, unreadable or set to `human-only`, or the change's head commit could not be read. This is intended.
+- **The skills do not appear:** check `claude plugin list` for `colony@runcolony`, enable it in `/plugin` if it is disabled, and start a new session.
 
 ## Support
 
