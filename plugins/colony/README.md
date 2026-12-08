@@ -42,4 +42,4 @@ Issues you file or plans you publish become Colony work in your organization and
 
 ## License
 
-Apache-2.0. See [LICENSE](../../LICENSE). Changes are listed in [CHANGELOG.md](../../CHANGELOG.md).
+Apache-2.0. See [LICENSE](../../LICENSE). The Colony name and logo, including the plugin icon, belong to Colony Software, Inc. and are not licensed under Apache-2.0. Changes are listed in [CHANGELOG.md](../../CHANGELOG.md).

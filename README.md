@@ -100,3 +100,5 @@ See [.colony/conventions.md](.colony/conventions.md).
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+The Colony name and logo, including the plugin icon, belong to Colony Software, Inc. and are not licensed under Apache-2.0.
