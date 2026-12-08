@@ -1,7 +1,7 @@
 {
   "name": "colony",
   "displayName": "Colony",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Skills that surface and guide Colony's MCP tools from your own agent environment.",
   "author": {
     "name": "Colony Software, Inc.",
