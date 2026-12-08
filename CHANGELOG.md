@@ -2,6 +2,12 @@
 
 Changes to the `colony` plugin, newest first. Versions follow [semantic versioning](https://semver.org); while the version is below 1.0.0, a change that breaks how a skill is invoked raises the minor version. Each release is tagged `colony--v<version>`.
 
+## [0.1.1]
+
+### Added
+
+- The Colony mark as the plugin icon, for Anthropic's plugin directory listing.
+
 ## [0.1.0]
 
 First public release.
