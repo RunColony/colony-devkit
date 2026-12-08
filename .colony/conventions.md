@@ -7,6 +7,7 @@
 - Naming. The plugin is `colony` and the marketplace is `runcolony`; skills are invoked as `/colony:<skill>`. The plugin carries no `version` field, so the installed version is the commit SHA.
 - Versioning. Updates are SHA-based: there is no release process and no version to pin. Revisit at the first breaking change to a skill.
 - Merging. Colony merges pipeline changes once review and CI pass. Other pull requests wait for a maintainer.
+- Sign-off. Every commit carries a Developer Certificate of Origin sign-off (`git commit -s`); the `dco` job enforces it on pull requests. Commits by GitHub bots are exempt.
 - Unsettled: the build process for skills content.
 
 ## Skill authoring
