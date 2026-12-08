@@ -4,16 +4,11 @@ Changes to the `colony` plugin, newest first. Versions follow [semantic versioni
 
 ## [0.1.1]
 
-### Added
-
-- The Colony mark as the plugin icon, for Anthropic's plugin directory listing.
-
-## [0.1.0]
-
 First public release.
 
 ### Added
 
+- The Colony mark as the plugin icon, for Anthropic's plugin directory listing.
 - `/colony:connect` connects Claude Code to Colony, hosted or self-hosted, shows live pipeline status and troubleshoots a signed-out or failed connection.
 - `/colony:brainstorm` shapes a piece of work, estimates it and files it as a Colony issue after approval.
 - `/colony:plan` publishes multi-issue work as dependency-linked Colony issues, with a dry run before publishing.
