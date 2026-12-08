@@ -58,6 +58,8 @@ The second command is optional; it also removes the marketplace.
 
 CI runs `node scripts/check.mjs` on every pull request and every push to `main`, as the `check` job.
 
+Pull requests also run the `dco` job ([scripts/dco.mjs](scripts/dco.mjs)): every commit must carry a `Signed-off-by` line matching its author, which `git commit -s` adds. Bot commits are exempt.
+
 To run it locally, use `node scripts/check.mjs`, or name specific checks, for example `node scripts/check.mjs json links`. It needs only Node and git; there is nothing to install. The `plugin` check also uses the `claude` CLI when present.
 
 ## Conventions
