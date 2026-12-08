@@ -30,3 +30,22 @@ jobs:
           node-version: lts/*
       - run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       - run: node scripts/check.mjs
+
+  # Every commit in a pull request carries a DCO sign-off (see CONTRIBUTING.md). Skipped on
+  # pushes to main: what lands there was checked in its pull request.
+  dco:
+    name: dco
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Exclude both the event's base and the base branch as fetched now, so commits that
+      # reached the branch by merging main in are never counted as the contributor's.
+      - run: node scripts/dco.mjs "$HEAD_SHA" "$BASE_SHA" "origin/$BASE_REF"
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
