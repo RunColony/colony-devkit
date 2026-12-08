@@ -2,6 +2,12 @@
 
 Changes to the `colony` plugin, newest first. Versions follow [semantic versioning](https://semver.org); while the version is below 1.0.0, a change that breaks how a skill is invoked raises the minor version. Each release is tagged `colony--v<version>`.
 
+## [0.1.3]
+
+### Fixed
+
+- The support link for Anthropic's plugin directory listing is now the repository's issues page. The directory accepts only `https://` links, so the previous `mailto:` link did not show. Email support stays at support@runcolony.com.
+
 ## [0.1.2]
 
 ### Changed
