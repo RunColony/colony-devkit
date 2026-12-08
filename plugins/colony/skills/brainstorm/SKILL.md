@@ -56,6 +56,8 @@ Call `colony_estimate` with `repo`, `description` (a one-paragraph summary of th
 
 Show any field the server does not return as unavailable. Never invent figures.
 
+If the call reports that the repository name is ambiguous across tenants, pass `tenant_id`, taking the id from `colony_repos` where present, or ask the developer.
+
 ## 5. Draft
 
 Draft the title and body for the developer to edit, and mark it as a draft:
