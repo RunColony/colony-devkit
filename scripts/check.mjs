@@ -4,7 +4,9 @@
 //   node scripts/check.mjs            run every check
 //   node scripts/check.mjs json links run the named checks
 //
-// Checks: json, skills, public, links, tools, plugin. Exits 1 when any finding is reported.
+// Checks: json, skills, public, links, tools, version, plugin. Exits 1 when any finding is reported.
+// Set CHECK_BASE to a base ref (CI uses origin/<base branch>) to also require a version bump
+// whenever plugins/colony/ changes.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -156,11 +158,51 @@ function tools() {
   return out;
 }
 
-/** The marketplace and the plugin pass `claude plugin validate`. A missing CLI is a skip, or a failure in CI. */
+const MANIFEST = 'plugins/colony/.claude-plugin/plugin.json';
+const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+
+/** Compare two x.y.z versions: negative, zero or positive. */
+const compareVersions = (a, b) => {
+  const [pa, pb] = [a, b].map((v) => v.split('.').map(Number));
+  return pa[0] - pb[0] || pa[1] - pb[1] || pa[2] - pb[2];
+};
+
+/**
+ * The plugin carries a semver version, CHANGELOG.md's newest release section is that version,
+ * and, when CHECK_BASE names a base ref, any change under plugins/colony/ raises the version.
+ */
+function version() {
+  const out = [];
+  const current = JSON.parse(read(MANIFEST)).version ?? '';
+  if (!SEMVER.test(current)) return [`${MANIFEST}: version "${current}" is not x.y.z`];
+
+  const changelog = existsSync(join(root, 'CHANGELOG.md')) ? read('CHANGELOG.md') : '';
+  const newest = /^## \[(\d+\.\d+\.\d+)\]/m.exec(changelog)?.[1];
+  if (newest !== current)
+    out.push(`CHANGELOG.md: newest release section is ${newest ? `[${newest}]` : 'missing'}, expected [${current}]`);
+
+  const base = process.env.CHECK_BASE;
+  if (!base) return out;
+  const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  if (git('rev-parse', '--verify', '--quiet', `${base}^{commit}`).status !== 0)
+    return [...out, `CHECK_BASE "${base}" does not resolve to a commit (in CI, fetch the full history)`];
+  const shown = git('show', `${base}:${MANIFEST}`);
+  const previous = shown.status === 0 ? (JSON.parse(shown.stdout).version ?? '') : '';
+  if (!SEMVER.test(previous)) return out; // no released version on the base yet
+  const diff = git('diff', '--name-only', `${base}...HEAD`, '--', 'plugins/colony/');
+  if (diff.status !== 0) return [...out, `cannot diff against ${base}: ${diff.stderr.trim()}`];
+  const cmp = compareVersions(current, previous);
+  if (cmp < 0) out.push(`${MANIFEST}: version ${current} is lower than ${previous} on ${base}`);
+  else if (cmp === 0 && diff.stdout.trim())
+    out.push(`${MANIFEST}: plugins/colony/ changed but version is still ${current}; bump it and add a CHANGELOG.md section`);
+  return out;
+}
+
+/** The marketplace and the plugin pass `claude plugin validate --strict`. A missing CLI is a skip, or a failure in CI. */
 function plugin() {
   const out = [];
   for (const target of ['.', 'plugins/colony']) {
-    const result = spawnSync('claude', ['plugin', 'validate', target], { cwd: root, encoding: 'utf8' });
+    const result = spawnSync('claude', ['plugin', 'validate', '--strict', target], { cwd: root, encoding: 'utf8' });
     if (result.error?.code === 'ENOENT') {
       if (process.env.CI) return ['claude CLI not found (required when CI is set)'];
       return { skip: 'claude CLI not found' };
@@ -174,7 +216,7 @@ function plugin() {
   return out;
 }
 
-const CHECKS = { json, skills, public: publicSafety, links, tools, plugin };
+const CHECKS = { json, skills, public: publicSafety, links, tools, version, plugin };
 
 const ALIASES = { 'public-safety': 'public' };
 

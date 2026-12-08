@@ -4,8 +4,9 @@
 - Scope. The developer kit only: skills, the Claude Code plugin, MCP connection configuration and install docs. Operator tooling stays with the pipeline installation.
 - Customer-neutral. Organization and credentials are supplied by each developer at connection time; they are never committed here.
 - Visibility. Private until the repository owner makes it public alongside a Colony Cloud release.
-- Naming. The plugin is `colony` and the marketplace is `runcolony`; skills are invoked as `/colony:<skill>`. The plugin carries no `version` field, so the installed version is the commit SHA.
-- Versioning. Updates are SHA-based: there is no release process and no version to pin. Revisit at the first breaking change to a skill.
+- Naming. The plugin is `colony` and the marketplace is `runcolony`; skills are invoked as `/colony:<skill>`. Both names are permanent once published: renaming either breaks every install. Change a label with `displayName`; an unavoidable plugin rename needs a `renames` entry in the marketplace.
+- Versioning. Semantic versions, set in `plugins/colony/.claude-plugin/plugin.json` only, never in the marketplace entry. Any change under `plugins/colony/` raises the version and adds a section to `CHANGELOG.md` in the same pull request; the `version` check enforces it. Patch: fixes and wording. Minor: a new skill or capability, or, below 1.0.0, a breaking change. Major (from 1.0.0): removing or renaming a skill, or changing its invocation or arguments.
+- Releases. After a version change merges, a maintainer tags it from an up-to-date `main`: `claude plugin tag plugins/colony --push`, which creates `colony--v<version>`.
 - Merging. Colony merges pipeline changes once review and CI pass. Other pull requests wait for a maintainer.
 - Sign-off. Every commit carries a Developer Certificate of Origin sign-off (`git commit -s`); the `dco` job enforces it on pull requests. Commits by GitHub bots are exempt.
 - Unsettled: the build process for skills content.

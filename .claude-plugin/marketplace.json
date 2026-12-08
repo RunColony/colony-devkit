@@ -1,16 +1,18 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "runcolony",
+  "description": "Developer tools for Colony: skills for connecting to Colony, filing and planning work, and running the Colony Mayor from your editor.",
   "owner": {
-    "name": "RunColony"
-  },
-  "metadata": {
-    "description": "Developer tools for Colony: skills for connecting to Colony, filing and planning work, and running the Colony Mayor from your editor."
+    "name": "Colony Software, Inc.",
+    "email": "support@runcolony.com",
+    "url": "https://runcolony.com"
   },
   "plugins": [
     {
       "name": "colony",
       "source": "./plugins/colony",
-      "description": "Skills that surface and guide Colony's MCP tools from your own agent environment."
+      "description": "Skills that surface and guide Colony's MCP tools from your own agent environment.",
+      "category": "development"
     }
   ]
 }

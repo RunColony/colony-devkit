@@ -14,4 +14,4 @@ If the problem is in a Colony service rather than in this kit, report it the sam
 
 ## Supported versions
 
-The plugin is not versioned: an installed copy is the commit it was installed from. Fixes land on `main` only, so update to the latest commit (see [README.md](README.md#update)) to receive them.
+Only the latest release receives fixes. A fix ships as a new version, listed in [CHANGELOG.md](CHANGELOG.md); update to it (see [README.md](README.md#update)) to receive it. Run `claude plugin list` to see the version you have.
